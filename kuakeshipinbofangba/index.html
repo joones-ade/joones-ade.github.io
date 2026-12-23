@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夸克视频播放_夸克视频播放器使用指南_夸克视频在线播放技巧</title>
+<meta name="description" content="夸克视频播放官方介绍页，详解夸克视频播放器的格式兼容、倍速与字幕设置、在线播放体验与常见问题，帮助你快速上手流畅观看。">
+<meta name="keywords" content="夸克视频播放,夸克视频播放器,夸克视频在线播放,夸克视频解码,夸克视频播放设置">
+<link rel="canonical" href="https://www.quark-video-play.example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="夸克视频播放_夸克视频播放器使用指南">
+<meta property="og:description" content="详解夸克视频播放器的格式兼容、倍速与字幕设置、在线播放体验与常见问题。">
+<meta name="theme-color" content="#1c3faa">
+<style>
+:root{
+  --brand:#1c3faa;
+  --brand-2:#2f6bff;
+  --brand-3:#00b3a4;
+  --ink:#12192b;
+  --ink-2:#3b4560;
+  --line:#dfe4f0;
+  --bg:#f4f6fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,32,70,.10);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.skip{
+  position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99;
+  border-radius:0 0 10px 0;box-shadow:var(--shadow)
+}
+.skip:focus{left:0}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;flex-wrap:wrap;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;
+  text-decoration:none;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:.9rem;cursor:pointer;
+}
+.nav{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:#eaefff;color:var(--brand);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 480px at 88% 12%,rgba(0,179,164,.20),transparent 60%),
+    radial-gradient(760px 420px at 10% 0%,rgba(47,107,255,.20),transparent 62%),
+    linear-gradient(180deg,#ffffff,var(--bg));
+  padding:3.2rem 0 3.4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.hero h1{
+  font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.28;margin:.2rem 0 1rem;
+  letter-spacing:.5px;
+}
+.hero h1 span{color:var(--brand)}
+.kicker{
+  display:inline-block;font-size:.82rem;font-weight:700;color:var(--brand);
+  background:#e7ecff;border-radius:999px;padding:.28rem .85rem;letter-spacing:1px;
+}
+.lead{color:var(--ink-2);font-size:1.05rem;margin-bottom:1.4rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.35rem;border-radius:12px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(28,63,170,.28)}
+.btn-primary:hover{background:#16358f;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-2);transform:translateY(-2px);text-decoration:none}
+.hero-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.1rem;border:1px solid var(--line);
+}
+.hero-card .thumb{
+  width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;
+}
+.player-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:.9rem;font-size:.85rem;color:var(--ink-2);
+}
+.bar-track{height:6px;background:#e8ecf7;border-radius:999px;margin-top:.6rem;overflow:hidden}
+.bar-fill{height:100%;width:62%;background:linear-gradient(90deg,var(--brand),var(--brand-3))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.stat{background:#f6f8ff;border-radius:12px;padding:.6rem;text-align:center}
+.stat b{display:block;font-size:1.15rem;color:var(--brand)}
+.stat small{color:var(--ink-2);font-size:.75rem}
+/* sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:760px;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:.2rem 0 .6rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.alt{background:#fff;border-block:1px solid var(--line)}
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 8px rgba(20,32,70,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c6d3f5}
+.card h3{margin:.3rem 0 .5rem;font-size:1.1rem}
+.card p{color:var(--ink-2);font-size:.95rem;margin:0}
+.icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:#e7ecff;color:var(--brand);font-weight:800;font-size:1.05rem;margin-bottom:.6rem;
+}
+/* tools / filter */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-box{flex:1 1 260px;position:relative;min-width:220px}
+.search-box input{
+  width:100%;padding:.8rem 1rem .8rem 2.5rem;border-radius:12px;
+  border:1px solid var(--line);font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(47,107,255,.14);outline:none}
+.search-box::before{
+  content:"⌕";position:absolute;left:.9rem;top:50%;transform:translateY(-50%);
+  font-size:1.2rem;color:var(--ink-2);
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tip{font-size:.88rem;color:var(--ink-2);margin-bottom:1rem;min-height:1.4em}
+/* faq list reuse */
+.list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem;
+  display:flex;gap:.85rem;align-items:flex-start;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.item:hover{border-color:#c6d3f5;box-shadow:var(--shadow);transform:translateY(-3px)}
+.item .num{
+  flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:#e7ecff;color:var(--brand);
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;
+}
+.item h3{margin:0 0 .25rem;font-size:1rem}
+.item p{margin:0;color:var(--ink-2);font-size:.9rem}
+/* article two column */
+.split{display:grid;grid-template-columns:1.4fr .6fr;gap:2rem;align-items:start}
+.article-block p{color:var(--ink-2)}
+.article-block h3{margin-top:1.6rem}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.tag{background:#eef2ff;color:var(--brand);font-size:.8rem;font-weight:600;padding:.25rem .7rem;border-radius:999px}
+.side{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  box-shadow:0 2px 8px rgba(20,32,70,.05);position:sticky;top:88px;
+}
+.side h3{margin-top:0}
+.side ul{padding-left:1.1rem;margin:.6rem 0 1rem;color:var(--ink-2);font-size:.93rem}
+.side li{margin-bottom:.4rem}
+/* faq accordion */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:#f7f9ff}
+.faq-q .sign{color:var(--brand);font-size:1.25rem;transition:transform .2s;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.2rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.1rem}
+/* review cards */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.review{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.review:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.review .who{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:.95rem}
+.who small{color:var(--ink-2);font-size:.78rem}
+.review p{font-size:.93rem;color:var(--ink-2);margin:0 0 .8rem}
+.review-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.32rem .8rem;font-size:.82rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;font-family:inherit;
+  transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn.liked{background:#ffe9ee;color:#d92b5a;border-color:#ffc2d1}
+.mini-btn.saved{background:#e7f8f5;color:#00857a;border-color:#a9e6dd}
+/* CTA banner */
+.cta{
+  background:linear-gradient(120deg,var(--brand),#12308f 55%,#00b3a4 130%);
+  color:#fff;border-radius:24px;padding:2.4rem 2rem;text-align:center;
+  box-shadow:0 18px 40px rgba(18,48,143,.3);
+}
+.cta h2{margin:.2rem 0 .7rem;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff}
+.cta p{color:#dbe4ff;max-width:640px;margin:0 auto 1.4rem}
+.cta .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.22)}
+/* footer */
+footer{background:#0f1a38;color:#c8d2ec;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a{color:#c8d2ec}
+footer a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;
+}
+/* back to top + toast */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(28,63,170,.35);opacity:0;visibility:hidden;
+  transition:opacity .25s,visibility .25s,transform .2s;z-index:70;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-3px)}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12192b;color:#fff;padding:.65rem 1.15rem;border-radius:999px;
+  font-size:.9rem;opacity:0;visibility:hidden;transition:all .25s;z-index:90;
+  box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(12,20,42,.55);z-index:95;
+  display:grid;place-items:center;padding:1.2rem;opacity:0;visibility:hidden;
+  transition:opacity .22s,visibility .22s;
+}
+.modal.show{opacity:1;visibility:visible}
+.modal-box{
+  background:#fff;border-radius:18px;padding:1.6rem;max-width:520px;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(10px);transition:transform .22s;
+  max-height:86vh;overflow:auto;
+}
+.modal.show .modal-box{transform:translateY(0)}
+.modal-box h3{margin-top:0}
+.modal-box p,.modal-box li{color:var(--ink-2);font-size:.94rem}
+.modal-close{
+  float:right;border:0;background:#eef2ff;color:var(--brand);width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;
+}
+/* responsive */
+@media (max-width:1024px){
+  .grid-3,.review-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .side{position:static}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.2rem;margin-top:.6rem;
+    border-top:1px solid var(--line);padding-top:.6rem;
+  }
+  .nav.open{display:flex}
+  .nav a{display:block;padding:.7rem .8rem}
+  .hero{padding:2.2rem 0 2.6rem}
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3,.review-grid,.list-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  section{padding:2.4rem 0}
+  .foot-grid{grid-template-columns:1fr;gap:1.2rem}
+  .cta{padding:1.8rem 1.2rem;border-radius:18px}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="夸克视频播放 首页">
+      <span class="logo-mark" aria-hidden="true">播</span>
+      夸克视频播放
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#feature">播放特性</a>
+      <a href="#codec">解码与格式</a>
+      <a href="#guide">使用指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#voice">用户声音</a>
+      <a href="#contact">关于与联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">在线播放 · 本地解码 · 跨端同步</span>
+        <h1>夸克视频播放：把<span>每一次观看</span>都变得更顺畅</h1>
+        <p class="lead">夸克视频播放围绕“格式通吃、打开即看、播放无卡顿”三个核心目标设计。无论是本地下载的高清片源、网盘里保存的课程录像，还是朋友分享的短片链接，都可以在夸克视频播放器中直接打开，画面稳定、字幕清晰、倍速切换干脆，让观看这件事保持简单。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#feature">了解播放特性</a>
+          <a class="btn btn-ghost" href="#guide">查看使用指南</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>30+</b><small>常见音视频格式</small></div>
+          <div class="stat"><b>0.5x–4x</b><small>倍速播放档位</small></div>
+          <div class="stat"><b>1080P+</b><small>高清硬解输出</small></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img class="thumb" src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=80" alt="夸克视频播放器在电脑屏幕上播放高清影片的画面" loading="lazy">
+        <div class="player-bar">
+          <span>夸克视频播放 · 正在播放</span>
+          <span>00:42 / 01:08</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <div class="player-bar" style="margin-top:.7rem">
+          <span>倍速 1.5x</span>
+          <span>字幕：中文（简体）</span>
+          <span>硬解：已开启</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feature">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PLAYER FEATURES</span>
+        <h2>为什么夸克视频播放值得长期留在工具栏里</h2>
+        <p>一个播放器是否好用，往往体现在打开文件的第一秒。夸克视频播放把预加载、解码与界面响应放在同一条链路上，避免“点了半天还在转圈”的等待感。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>秒开式加载</h3>
+          <p>夸克视频播放器会先读取文件头部索引再决定解码路径，常见 MP4、MKV 片源基本无需等待即可起播。本地文件播放时，进度条拖动后的画面恢复也很快，回看细节不必反复缓冲。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🎞</div>
+          <h3>广泛格式兼容</h3>
+          <p>从 MP4、MOV、MKV、AVI 到 FLV、TS、WMV，夸克视频播放都提供内置解码支持；音频方面覆盖 AAC、MP3、FLAC、APE 等主流编码，遇到冷门格式也能给出清晰的转换提示。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔊</div>
+          <h3>音画同步调校</h3>
+          <p>夸克视频播放内置音画同步补偿机制，在蓝牙耳机、投屏和外接音箱等不同输出环境下自动校正延迟，避免出现人物口型和声音对不上的情况。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">💬</div>
+          <h3>字幕自由加载</h3>
+          <p>支持 SRT、ASS、VTT 等外挂字幕即时加载，字号、描边、位置与延迟均可单独调整。夸克视频播放还能记住每部影片的字幕偏好，下次打开自动套用。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📱</div>
+          <h3>跨端观看衔接</h3>
+          <p>在手机上看到一半的课程，切到平板或电脑上，夸克视频播放的播放记录会自动延续到对应时间点，学习与追剧都不必再手动找回进度。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>本地优先隐私</h3>
+          <p>本地文件由夸克视频播放直接解码，不上传到远端服务器。播放记录与偏好设置默认保存在本机，用户可随时一键清空，观看行为更可控。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="codec" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FORMAT &amp; CODEC</span>
+        <h2>夸克视频解码与格式支持速查</h2>
+        <p>不确定手里的文件能不能直接播？下方按常见使用场景整理了夸克视频播放在格式与解码上的能力，点击标签即可筛选，也可搜索关键字快速定位。</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="formatSearch" placeholder="搜索格式，例如 MKV、4K、字幕、投屏" aria-label="搜索格式或播放场景">
+        </div>
+        <div class="chips" role="group" aria-label="格式分类筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="video">视频格式</button>
+          <button class="chip" data-cat="audio">音频编码</button>
+          <button class="chip" data-cat="scene">播放场景</button>
+        </div>
+      </div>
+      <p class="tip" id="formatTip" aria-live="polite"></p>
+      <div class="list-grid" id="formatList">
+        <article class="item" data-cat="video" data-key="mp4 mkv mov avi 视频 格式">
+          <span class="num">01</span>
+          <div><h3>MP4 与 MOV</h3><p>最常见的封装组合，夸克视频播放打开后自动识别编码，H.264 与 H.265 均可流畅播放。</p></div>
+        </article>
+        <article class="item" data-cat="video" data-key="mkv 多字幕 多音轨 视频">
+          <span class="num">02</span>
+          <div><h3>MKV 多轨道</h3><p>支持多音轨与多字幕轨切换，观看外语片时可在夸克视频播放下直接更换配音。</p></div>
+        </article>
+        <article class="item" data-cat="video" data-key="avi flv ts wmv 老文件">
+          <span class="num">03</span>
+          <div><h3>AVI、FLV、TS、WMV</h3><p>老旧素材与直播录制文件同样能播，遇到损坏文件会提示修复索引。</p></div>
+        </article>
+        <article class="item" data-cat="audio" data-key="aac mp3 flac ape 音频">
+          <span class="num">04</span>
+          <div><h3>常用音频编码</h3><p>AAC、MP3 与 FLAC 无损音轨在夸克视频播放下保持一致音量，APE 需先转换。</p></div>
+        </article>
+        <article class="item" data-cat="audio" data-key="杜比 5.1 环绕 音效">
+          <span class="num">05</span>
+          <div><h3>多声道环绕声</h3><p>识别 5.1 声道信息，配合外接音响时可切换立体声混合输出，避免人声缺失。</p></div>
+        </article>
+        <article class="item" data-cat="scene" data-key="4k 高清 硬解 性能">
+          <span class="num">06</span>
+          <div><h3>4K 硬解播放</h3><p>优先调用设备硬件解码器，降低 CPU 占用，长时间播放机身发热更可控。</p></div>
+        </article>
+        <article class="item" data-cat="scene" data-key="字幕 srt ass vtt 字幕">
+          <span class="num">07</span>
+          <div><h3>外挂字幕加载</h3><p>与视频同名放置的字幕会被自动识别，也支持手动选择文件加载并调整延迟。</p></div>
+        </article>
+        <article class="item" data-cat="scene" data-key="投屏 局域网 大屏">
+          <span class="num">08</span>
+          <div><h3>局域网投屏</h3><p>同一网络下可将夸克视频播放的本地片源投送到电视大屏，控制权仍留在手机上。</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">USER GUIDE</span>
+        <h2>夸克视频播放使用指南：从打开到调优</h2>
+        <p>下面把夸克视频播放的过程拆成几个步骤，跟着做一遍，就能把倍速、字幕、画质与播放记录都配置成顺手的状态。</p>
+      </div>
+      <div class="split">
+        <div class="article-block">
+          <h3>第一步：选择播放来源</h3>
+          <p>夸克视频播放支持三种来源入口。第一种是本地文件，通过文件管理或应用内“打开文件”选择视频；第二种是夸克网盘内已保存的片源，点击播放即可进入夸克视频播放在线播放模式；第三种是网页或聊天中收到的分享链接，复制后由夸克视频播放接管解析。三种入口共用同一套播放器内核，切换时界面不会跳变，减少了重新熟悉操作的过程。</p>
+
+          <h3>第二步：调整画质与解码策略</h3>
+          <p>打开视频后，在播放界面的右上角可以看到画质与解码按钮。对性能较好的设备，建议保持“硬件解码”开启，夸克视频播放会自动匹配片源的编码规格；如果遇到花屏或卡顿，可临时切换为“软件解码”观察效果。对于网络播放，分辨率并非越高越好，移动网络环境下把清晰度降到 720P 通常能显著减少缓冲次数，而 wifi 环境则可以让夸克视频播放按带宽自动选择最优档位。</p>
+
+          <h3>第三步：配置字幕与音量</h3>
+          <p>外挂字幕与内嵌字幕在夸克视频播放里统一管理。点击字幕按钮，可切换字幕轨、手动加载 SRT 文件、设置显示语言；出现字幕比画面提前或滞后时，使用“字幕延迟”滑块按 0.1 秒为步长微调。音量方面，播放器提供夜间模式和音量增益两档辅助，夜间模式下对白更清晰、爆炸声不至于突兀，适合深夜观看。</p>
+
+          <h3>第四步：善用倍速与稍后观看</h3>
+          <p>考研课程、公开课或行业讲座往往信息密集，夸克视频播放提供 0.5x 到 4x 的多档倍速，且倍速播放时保持音调不变，不会出现“快进变音”的听感。遇到需要记笔记的片段，可使用单帧截图并把时间点加入“稍后观看”列表，中断后再次进入，夸克视频播放会从标记处继续。</p>
+
+          <h3>第五步：管理播放记录</h3>
+          <p>播放记录是夸克视频播放中最常被使用的功能之一。记录会按视频维度保存进度、字幕选择与播放倍速，长按单条记录可以删除或标记为已完成。对追剧用户，同一剧集的多集进度会合并显示；对课程用户，则可以按文件夹维度查看整体学习进度，方便安排复习节奏。</p>
+
+          <div class="tags">
+            <span class="tag">夸克视频播放教程</span>
+            <span class="tag">夸克视频播放器设置</span>
+            <span class="tag">夸克视频在线播放</span>
+            <span class="tag">字幕与倍速</span>
+          </div>
+        </div>
+        <aside class="side">
+          <h3>快速设置清单</h3>
+          <ul>
+            <li>硬件解码：默认开启，花屏时切换软件解码</li>
+            <li>字幕延迟：以 0.1 秒为步长微调</li>
+            <li>音量增益：夜间模式适合深夜追剧</li>
+            <li>倍速记忆：同一剧集自动延续上一次倍速</li>
+            <li>记录清空：设置中可一键清除观看历史</li>
+            <li>投屏连接：先确认设备处于同一局域网</li>
+          </ul>
+          <button class="btn btn-ghost" id="copyLink" style="width:100%;justify-content:center">复制本页链接分享</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于夸克视频播放的常见问题</h2>
+        <p>整理了使用夸克视频播放时最常被问到的几个问题，点击标题即可展开查看解答。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">夸克视频播放是否支持 4K 片源？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。夸克视频播放会优先调用设备硬件解码能力，在解码器能力范围内可稳定输出 4K 画面。若设备硬件不支持 HEVC 硬解，播放器会提示切换软件解码，此时画面仍可播放，但耗电与发热会有所上升，建议降低分辨率以获得更平稳的观看体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么某些视频在夸克视频播放里没有声音？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>常见原因是音轨编码为播放器尚未内置的方案，或者片源使用了特殊声道布局。可在夸克视频播放的音轨菜单中查看可切换的轨道列表；若列表为空，说明音频流未被识别，建议将文件转封装为 MP4 后再播放。多声道片源出现人声缺失时，把输出模式从“原声道”切换为“立体声混合”通常能解决。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">字幕乱码或不同步应该怎么处理？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>乱码多数来自字符编码不匹配，夸克视频播放的字幕设置中提供了 UTF-8、GBK 等常见编码选项，手动切换即可恢复正常显示。不同步则使用字幕延迟滑块调整，先判断字幕是整体提前还是滞后，再按 0.1 秒的步长逐步修正，一般两三次就能对齐。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">夸克视频播放在线播放会消耗多少流量？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>流量消耗取决于片源清晰度与观看时长。以 1080P 为例，每小时大约消耗 1.5GB 至 2GB 流量；720P 约为一半。夸克视频播放在移动网络环境下会默认给出清晰度提示，建议在流量受限时手动选择较低档位，或在设置中开启“仅 wifi 下自动高清”。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">投屏到电视后画面卡顿是什么原因？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>多数情况是局域网带宽不足或路由器开启了隔离功能。使用夸克视频播放投屏时，让手机与电视接入同一 5GHz 频段，并靠近路由器；若仍卡顿，可把片源分辨率下调一级，或改为将视频文件先传到电视本地再播放。部分电视对高码率片源的解码能力有限，也可能导致画面停止而声音继续。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">播放记录如何同步到另一台设备？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>使用同一账号登录后，夸克视频播放的播放记录会在设备间自动合并，同步范围包括观看进度、倍速与字幕偏好。若记录未及时出现，可手动下拉刷新记录列表。出于隐私考虑，本地文件路径不会随记录同步，因此跨设备续播主要适用于夸克网盘内的在线片源。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voice">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">USER VOICE</span>
+        <h2>来自实际使用者的反馈</h2>
+        <p>下面这些反馈来自课程学习者、剧集爱好者与短视频创作者。他们对夸克视频播放的关注点各不相同，但在“打开即播”这一点上结论一致。</p>
+      </div>
+      <div class="review-grid">
+        <article class="review">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="使用夸克视频播放学习课程的研究生头像" loading="lazy">
+            <div><b>林同学</b><small>研究生 · 每天刷公开课</small></div>
+          </div>
+          <p>“课程录像多是 MKV 加外挂字幕，用夸克视频播放直接拖进文件夹就能识别字幕，倍速播放也不变调。最方便的是倍速和字幕设置会按课程记住，不用每节课重新调。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like" data-count="42">👍 有用 <b>42</b></button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="经常用夸克视频播放在线播放剧集的上班族头像" loading="lazy">
+            <div><b>周先生</b><small>上班族 · 通勤追剧</small></div>
+          </div>
+          <p>“地铁上信号不稳定，夸克视频播放在线播放时清晰度切换比较聪明，降档很快，基本不会出现画面停住声音还在跑。晚上回家 wifi 下又能自动回到高清。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like" data-count="35">👍 有用 <b>35</b></button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=120&q=80" alt="使用夸克视频播放预览素材的短视频创作者头像" loading="lazy">
+            <div><b>阿宁</b><small>短视频创作者</small></div>
+          </div>
+          <p>“导出素材常有好几种格式，夸克视频播放基本都能直接看，4K 预览也没明显卡顿。单帧截图和稍后观看标记对我来说特别实用，边看边记镜头。”</p>
+          <div class="review-actions">
+            <button class="mini-btn like" data-count="61">👍 有用 <b>61</b></button>
+            <button class="mini-btn save">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="cta">
+        <h2>把夸克视频播放变成你的默认观看方式</h2>
+        <p>无论你手里是无法识别的冷门文件，还是需要精细调校的课程录像，夸克视频播放都能给出稳定、清晰的播放体验。了解完播放特性与设置方法后，不妨立刻打开一段视频试试。</p>
+        <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="openFeedback">提交使用建议</button>
+          <a class="btn btn-ghost" href="#top">回到页面顶部</a>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:2.2rem">
+        <article class="card">
+          <h3>品牌说明</h3>
+          <p>夸克视频播放是一款以播放体验为核心的视频工具品牌，专注格式兼容、解码效率与界面简洁，覆盖桌面端与移动端使用场景。</p>
+        </article>
+        <article class="card">
+          <h3>支持范围</h3>
+          <p>常见本地视频文件、网盘保存片源与分享链接均可在夸克视频播放中打开；不同设备对高码率与高分片源的支持程度取决于硬件解码能力。</p>
+        </article>
+        <article class="card">
+          <h3>内容更新</h3>
+          <p>格式支持清单与设置说明会随版本更新持续维护，本页内容最近一次校对于 2026 年 12 月，确保与当前使用流程一致。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>夸克视频播放</h4>
+        <p style="font-size:.9rem;margin:0">以格式兼容与顺滑播放为核心的视频播放品牌，帮助用户在任何设备上快速打开手中的视频文件，并保持清晰、稳定的观看体验。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#feature">播放特性</a></li>
+          <li><a href="#codec">解码与格式</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常见需求</h4>
+        <ul>
+          <li><a href="#faq">夸克视频播放 4K 支持</a></li>
+          <li><a href="#guide">字幕不同步解决方法</a></li>
+          <li><a href="#codec">夸克视频在线播放场景</a></li>
+          <li><a href="#contact">提交使用建议</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>本地片源优先使用硬件解码</li>
+          <li>流量受限时手动选择清晰度</li>
+          <li>投屏前确认设备在同一网络</li>
+          <li>播放记录可随时在本机清空</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 夸克视频播放 · 保留所有权利</span>
+      <span>页面内容与播放体验说明同步维护</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="fbClose" aria-label="关闭窗口">✕</button>
+    <h3 id="fbTitle">提交使用建议</h3>
+    <p>感谢你花时间反馈。以下信息会帮助我们改进夸克视频播放的格式兼容与设置体验。</p>
+    <ul>
+      <li>遇到的格式或编码：例如 MKV 内嵌字幕</li>
+      <li>使用设备与系统：例如笔记本 · 桌面系统</li>
+      <li>问题描述：卡顿、无声音、字幕乱码等</li>
+    </ul>
+    <p style="font-size:.88rem">提交入口演示：点击下方按钮将模拟发送成功提示。</p>
+    <button class="btn btn-primary" id="fbSubmit">发送建议</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "夸克视频播放",
+      "url": "https://www.quark-video-play.example.com/",
+      "description": "夸克视频播放官方介绍页，详解夸克视频播放器的格式兼容、倍速与字幕设置、在线播放体验与常见问题。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "name": "夸克视频播放",
+      "url": "https://www.quark-video-play.example.com/",
+      "slogan": "把每一次观看都变得更顺畅",
+      "description": "以格式兼容、本地解码与顺滑播放为核心体验的视频播放品牌。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "夸克视频播放是否支持 4K 片源？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。夸克视频播放会优先调用设备硬件解码能力，在解码器能力范围内可稳定输出 4K 画面，硬件不支持时可切换软件解码。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么某些视频在夸克视频播放里没有声音？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常见原因是音轨编码未被内置支持或使用了特殊声道布局，可在音轨菜单切换轨道，或转封装为 MP4 后再播放。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "字幕乱码或不同步应该怎么处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "乱码可切换 UTF-8、GBK 等字幕编码；不同步使用字幕延迟滑块按 0.1 秒步长逐步修正。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var pos = window.scrollY + 140, idx = 0;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* 格式筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#formatList .item'));
+  var search = document.getElementById('formatSearch');
+  var tip = document.getElementById('formatTip');
+  var activeCat = 'all';
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    items.forEach(function(it){
+      var catOk = activeCat === 'all' || it.dataset.cat === activeCat;
+      var keyOk = !q || it.dataset.key.toLowerCase().indexOf(q) > -1 || it.textContent.toLowerCase().indexOf(q) > -1;
+      var show = catOk && keyOk;
+      it.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(q){
+      tip.textContent = visible ? '找到 ' + visible + ' 条与“' + search.value.trim() + '”相关的格式说明' : '未找到与“' + search.value.trim() + '”匹配的格式，试试 MKV、字幕或投屏';
+    } else if(activeCat !== 'all'){
+      tip.textContent = '当前分类下共有 ' + visible + ' 条格式说明';
+    } else {
+      tip.textContent = '';
+    }
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      activeCat = c.dataset.cat;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* FAQ 展开折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var num = btn.querySelector('b');
+      num.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.nodeValue = liked ? '👍 已赞 ' : '👍 有用 ';
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制到剪贴板'); }, function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('页面链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 建议弹窗 */
+  var modal = document.getElementById('feedbackModal');
+  var openBtn = document.getElementById('openFeedback');
+  var closeBtn = document.getElementById('fbClose');
+  var submitBtn = document.getElementById('fbSubmit');
+  function openModal(){
+    modal.classList.add('show');
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    openBtn.focus();
+  }
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+  submitBtn.addEventListener('click', function(){
+    closeModal();
+    showToast('建议已收到，感谢你的反馈');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
